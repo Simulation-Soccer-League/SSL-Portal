@@ -133,7 +133,20 @@ server <- function(id, gid = NULL) {
         } else {
           gid <- 
             gid |>
-            as.numeric()
+            as.numeric() |>
+            suppressWarnings()
+
+          # Only accept a whole, positive game id. Anything else can't be
+          # a real game, and values like Inf break the database query.
+          isValidGid <-
+            length(gid) == 1 &&
+            is.finite(gid) &&
+            gid > 0 &&
+            gid == round(gid)
+
+          if (!isValidGid) {
+            gid <- NULL
+          }
         }
       } else {
         gid <- gid
