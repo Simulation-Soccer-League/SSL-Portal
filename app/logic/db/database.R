@@ -1,10 +1,8 @@
 ## Function for queries to mybb
 box::use(
   DBI,
-  dplyr,
-  glue,
-  lubridate[now, with_tz],
   RMySQL,
+  glue,
 )
 
 dbHost <- Sys.getenv("HOST")
@@ -39,8 +37,6 @@ getQuery <- function(query, ..., schema) {
       .na    = "NULL" 
     )
     
-    # safeQuery <- DBI$sqlInterpolate(con, query, ...)
-    
     req <- DBI$dbGetQuery(con, safeQuery) |> 
       suppressWarnings()
     
@@ -72,8 +68,6 @@ setQuery <- function(query, ..., schema) {
       .envir = list(...) |> list2env(),
       .na    = "NULL" 
     )
-    
-    # safeQuery <- DBI$sqlInterpolate(con, query, ...)
     
     req <- DBI$dbExecute(con, safeQuery) |> 
       suppressWarnings()

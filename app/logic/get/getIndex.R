@@ -1,14 +1,14 @@
 # nolint: line_length_linter
 box::use(
-  cachem[cache_mem],
-  dplyr[across, if_else, mutate, where],
+  cachem[cache_mem,],
+  dplyr[across, if_else, mutate, where,],
   lubridate,
-  memoise[memoise],
-  tidyr[replace_na],
+  memoise[memoise,],
+  tidyr[replace_na,],
 )
 
 box::use(
-  app / logic / db / database[indexQuery],
+  app/logic/db/database[indexQuery],
 )
 
 # Alternative memoised function for heavy calls
@@ -88,10 +88,11 @@ getLatestGames <- function(name, outfield = TRUE) {
            g.`tackle%`
          FROM `gamedataoutfield` AS g 
          JOIN schedule AS s ON g.gid = s.gid
-         JOIN portaldb.teams AS ti ON ti.name = (CASE WHEN g.club = s.home THEN s.away ELSE s.home END)
+         JOIN portaldb.teams AS ti ON ti.name = 
+            (CASE WHEN g.club = s.home THEN s.away ELSE s.home END)
          WHERE g.name = {name}
          ORDER BY g.gid DESC
-         LIMIT 10;",
+         LIMIT 10; #WHAT IS THIS",
       name = name
     )
   } else {
@@ -113,12 +114,11 @@ getLatestGames <- function(name, outfield = TRUE) {
            g.`xg prevented`
          FROM `gamedatakeeper` AS g
          JOIN schedule AS s ON g.gid = s.gid
-         JOIN portaldb.teams AS ti ON ti.name = (CASE WHEN g.club = s.home THEN s.away ELSE s.home END)
+         JOIN portaldb.teams AS ti ON ti.name = 
+            (CASE WHEN g.club = s.home THEN s.away ELSE s.home END)
          WHERE g.name = {name}
          ORDER BY g.gid DESC
-         LIMIT 10;",
-      name = name
-    )
+         LIMIT 10;"name = name)
   }
 }
 

@@ -1,5 +1,4 @@
 box::use(
-  bslib[bs_add_rules, bs_theme],
   cachem,
   glue,
   shiny,
@@ -7,8 +6,7 @@ box::use(
   shinyFeedback[showToast, useShinyFeedback],
   shinyjs[useShinyjs],
   stringr[str_detect, str_remove],
-  utils[head, installed.packages, sessionInfo],
-  waiter
+  waiter,
 )
 
 box::use(
@@ -33,13 +31,15 @@ box::use(
     navigationCheck,
   ],
   app/view/bank/myBank,
+  
   app/view/index/academyIndex,
-  app/view/index/careerRecords,
+  app/view/index/academyStandings,
   app/view/index/careerIndex,
+  app/view/index/careerRecords,
   app/view/index/leagueIndex,
   app/view/index/schedule,
   app/view/index/standings,
-  app/view/index/academyStandings,
+  
   app/view/jobs/bank/bankDeposit,
   app/view/jobs/bank/bankProcess,
   app/view/jobs/bod/approvePlayer,
@@ -237,7 +237,13 @@ server <- function(id) {
     
     season <- shiny$reactiveVal(constant$currentSeason$season)
     
-    navigationBar$server("nav", auth = authOutput, resAuth = resAuth, updated = updated, season = season)
+    navigationBar$server(
+      "nav", 
+      auth = authOutput, 
+      resAuth = resAuth, 
+      updated = updated, 
+      season = season
+    )
     
     ## In order to load pages as they are clicked ONCE this is needed
     loadedServer <-
@@ -270,7 +276,12 @@ server <- function(id) {
       
       if (current == "" & !loadedServer$main) {
         
-        welcome$server("welcome", usergroup = authOutput()$usergroup, season = season, updated = updated)
+        welcome$server(
+          "welcome", 
+          usergroup = authOutput()$usergroup, 
+          season = season, 
+          updated = updated
+        )
         loadedServer$main <- TRUE
         
       } else if (current == "index/records" & !loadedServer$records) {
@@ -356,7 +367,12 @@ server <- function(id) {
         
         if (navigationCheck(authOutput())) {
           if (!loadedServer$myPlayer) {
-            myPlayer$server("myPlayer", auth = authOutput(), updated = updated, playerData = activePlayer)
+            myPlayer$server(
+              "myPlayer", 
+              auth = authOutput(), 
+              updated = updated, 
+              playerData = activePlayer
+            )
             
             loadedServer$myPlayer <- TRUE
           }
@@ -441,7 +457,7 @@ server <- function(id) {
       } else if (current == "myPlayer/reroll") {
         
         if (activePlayer() |> 
-            eligibleReroll()){
+            eligibleReroll()) {
           if (navigationCheck(authOutput())) {
             if (!loadedServer$playerReroll) {
               playerUpdate$server(

@@ -4,7 +4,12 @@ box::use(
   glue,
   shiny,
   shiny.router[route_link],
-  stringr[str_to_lower, str_to_title, str_trim, str_replace_all],
+  stringr[
+    str_replace_all,
+    str_to_lower, 
+    str_to_title, 
+    str_trim, 
+  ],
 )
 
 box::use(
@@ -23,7 +28,7 @@ getCompetitionKeys <- function(matchType, matchDay, division) {
 
   # Only customize when division exists
   if (!is.na(division)) {
-    key<- paste(key, paste0("div", division))
+    key <- paste(key, paste0("div", division))
   }
 
   key
@@ -101,7 +106,7 @@ resultCard <- function(data, i, width = 40) {
             shiny$a(
               href = route_link(
                 paste0("tracker/game?gid=", gid)
-                ),
+              ),
               scoreText
             )  
           },
@@ -153,11 +158,20 @@ knockoutCard <- function(gameInfo) {
   hasScore <- !is.na(gameInfo$HomeScore) & !is.na(gameInfo$AwayScore)
   scoreText <- if (hasScore) {
     dplyr$case_when(
-      gameInfo$Penalties == 1 & gameInfo$HomeScore > gameInfo$AwayScore ~ sprintf("p%s - %s", gameInfo$HomeScore, gameInfo$AwayScore),
-      gameInfo$Penalties == 1 & gameInfo$HomeScore < gameInfo$AwayScore ~ sprintf("%s - %sp", gameInfo$HomeScore, gameInfo$AwayScore),
-      gameInfo$ExtraTime == 1 & gameInfo$HomeScore > gameInfo$AwayScore ~ sprintf("e%s - %s", gameInfo$HomeScore, gameInfo$AwayScore),
-      gameInfo$ExtraTime == 1 & gameInfo$HomeScore < gameInfo$AwayScore ~ sprintf("%s - %se", gameInfo$HomeScore, gameInfo$AwayScore),
-      TRUE ~ sprintf("%s - %s", gameInfo$HomeScore, gameInfo$AwayScore)
+      gameInfo$Penalties == 1 & 
+        gameInfo$HomeScore > gameInfo$AwayScore ~ 
+        sprintf("p%s - %s", gameInfo$HomeScore, gameInfo$AwayScore),
+      gameInfo$Penalties == 1 & 
+        gameInfo$HomeScore < gameInfo$AwayScore ~ 
+        sprintf("%s - %sp", gameInfo$HomeScore, gameInfo$AwayScore),
+      gameInfo$ExtraTime == 1 & 
+        gameInfo$HomeScore > gameInfo$AwayScore ~ 
+        sprintf("e%s - %s", gameInfo$HomeScore, gameInfo$AwayScore),
+      gameInfo$ExtraTime == 1 & 
+        gameInfo$HomeScore < gameInfo$AwayScore ~ 
+        sprintf("%s - %se", gameInfo$HomeScore, gameInfo$AwayScore),
+      TRUE ~ 
+        sprintf("%s - %s", gameInfo$HomeScore, gameInfo$AwayScore)
     )
   } else {
     "-"
