@@ -439,18 +439,19 @@ server <- function(id) {
         
       } else if (current == "myPlayer/reroll") {
         
-        if (activePlayer() |> 
-            eligibleReroll()){
-          if (navigationCheck(authOutput())) {
-            if (!loadedServer$playerReroll) {
-              playerUpdate$server(
-                "reroll",
-                auth    = authOutput(),
-                updated = updated,
-                type    = "reroll"
-              )
-              loadedServer$playerReroll <- TRUE
-            }
+        # Check login and active player first: the eligibility check
+        # needs an active player to look at.
+        if (!navigationCheck(authOutput())) {
+          change_page("")
+        } else if (activePlayer() |> eligibleReroll()) {
+          if (!loadedServer$playerReroll) {
+            playerUpdate$server(
+              "reroll",
+              auth    = authOutput(),
+              updated = updated,
+              type    = "reroll"
+            )
+            loadedServer$playerReroll <- TRUE
           }
         } else {
           showToast(
@@ -464,18 +465,19 @@ server <- function(id) {
         
       } else if (current == "myPlayer/redistribute") {
         
-        if (activePlayer() |> 
-            eligibleRedist()) {
-          if (navigationCheck(authOutput())) {
-            if (!loadedServer$playerRedist) {
-              playerUpdate$server(
-                "redist",
-                auth    = authOutput(),
-                updated = updated,
-                type    = "redistribution"
-              )
-              loadedServer$playerRedist <- TRUE
-            }
+        # Check login and active player first: the eligibility check
+        # needs an active player to look at.
+        if (!navigationCheck(authOutput())) {
+          change_page("")
+        } else if (activePlayer() |> eligibleRedist()) {
+          if (!loadedServer$playerRedist) {
+            playerUpdate$server(
+              "redist",
+              auth    = authOutput(),
+              updated = updated,
+              type    = "redistribution"
+            )
+            loadedServer$playerRedist <- TRUE
           }
         } else {
           showToast(

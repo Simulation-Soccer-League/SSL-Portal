@@ -28,6 +28,11 @@ box::use(
 
 #' @export
 eligibleReroll <- function(data){
+  # No player to check, so not eligible
+  if (nrow(data) == 0) {
+    return(FALSE)
+  }
+
   class <- data$class |> 
     str_extract(pattern = "[0-9]+") |> 
     as.numeric()
@@ -38,6 +43,11 @@ eligibleReroll <- function(data){
 
 #' @export
 eligibleRedist <- function(data){
+  # No player to check, so not eligible
+  if (nrow(data) == 0) {
+    return(FALSE)
+  }
+
   class <- data$class |> 
     str_extract(pattern = "[0-9]+") |> 
     as.numeric()
