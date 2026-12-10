@@ -53,6 +53,7 @@ ui <- function(id) {
   ns <- shiny$NS(id)
 
   shiny$tagList(
+    shiny$uiOutput(ns("notFound")),
     bslib$layout_column_wrap(
       style = bslib$css(grid_template_columns = "1fr 2fr"),
       heights_equal = "row",
@@ -105,10 +106,30 @@ server <- function(id, uid = NULL, updated) {
       }
     })
     
-    userInformation <- shiny$reactive({
+    userLookup <- shiny$reactive({
       shiny$req(query())
       
       getUserInformation(query())
+    })
+
+    # Only continue when the user exists. For a uid that doesn't exist,
+    # the outputs below stay empty instead of showing errors, and
+    # output$notFound shows a message.
+    userInformation <- shiny$reactive({
+      shiny$req(nrow(userLookup()) > 0)
+
+      userLookup()
+    })
+
+    output$notFound <- shiny$renderUI({
+      if (nrow(userLookup()) == 0) {
+        bslib$card(
+          bslib$card_header("User not found"),
+          bslib$card_body(
+            shiny$p("There is no user with this ID.")
+          )
+        )
+      }
     })
     
     userAwards <- shiny$reactive({
@@ -288,6 +309,10 @@ server <- function(id, uid = NULL, updated) {
     
     output$players <- shiny$renderUI({
       data <- players()
+
+      # Nothing to show for a user without players (or a uid that
+      # doesn't exist), so leave the box empty instead of an error
+      shiny$req(nrow(data) > 0)
       
       bslib$accordion(
         lapply(

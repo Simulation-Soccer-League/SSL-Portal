@@ -50,6 +50,7 @@ ui <- function(id) {
   ns <- shiny$NS(id)
 
   shiny$tagList(
+    shiny$uiOutput(ns("notFound")),
     bslib$layout_column_wrap(
       style = bslib$css(grid_template_columns = "1fr 2fr"),
       heights_equal = "row",
@@ -141,12 +142,32 @@ server <- function(id, pid = NULL, updated) {
       }
     })
 
-    playerData <- shiny$reactive({
+    playerLookup <- shiny$reactive({
       shiny$req(query())
 
       getPlayer(query())
     }) |> 
       shiny$bindEvent(query(), updated())
+
+    # Only continue when the player exists. For a pid that doesn't exist,
+    # the outputs below stay empty instead of showing errors, and
+    # output$notFound shows a message.
+    playerData <- shiny$reactive({
+      shiny$req(nrow(playerLookup()) > 0)
+
+      playerLookup()
+    })
+
+    output$notFound <- shiny$renderUI({
+      if (nrow(playerLookup()) == 0) {
+        bslib$card(
+          bslib$card_header("Player not found"),
+          bslib$card_body(
+            shiny$p("There is no player with this ID.")
+          )
+        )
+      }
+    })
     
     historyTPE <- shiny$reactive({
       shiny$req(query())
