@@ -1,6 +1,6 @@
 box::use(
-  magick,
   dplyr[mutate],
+  magick,
   tibble,
 )
 
@@ -66,13 +66,12 @@ positionalCoord <-
 
 #' @export
 pitch <-
-  try(
-    magick$image_read_svg(
-      path = "https://raw.githubusercontent.com/canadice/ssl-index/main/graphics/pitch.svg",
-      width = 750
-    ),
-    silent = TRUE
+  magick$image_read_svg(
+    "app/static/pitch.svg",
+    width = 750
   )
+
+
 
 
 #' @export

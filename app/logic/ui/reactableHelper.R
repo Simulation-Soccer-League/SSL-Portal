@@ -2,22 +2,21 @@ box::use(
   dplyr,
   glue,
   htmltools,
-  purrr[is_empty, map, pmap],
-  reactable[colDef, colFormat, reactable, reactableOutput, renderReactable],
+  purrr[is_empty, pmap],
+  reactable[colDef, colFormat, reactable,],
   shiny.router[route_link],
-  shiny[a, div, h4, img, span, tagList],
+  shiny[a, div, img, span, tagList],
   stats[setNames],
   stringr[str_detect, str_split, str_to_title, str_to_upper, str_trim],
-  tidyr[pivot_longer],
   tippy[tippy],
 )
 
 box::use(
   app/logic/constant,
-  app/logic/ui/tags[flexRow],
   app/logic/get/getUser[
     linkUser,
   ],
+  app/logic/ui/tags[flexRow],
 )
 
 #' @export
@@ -119,7 +118,7 @@ linkOrganization <- function(value, onlyImg = FALSE, height = 30) {
       )
   }
   
-  if ((oid |> is_empty()) | (oid |> is.na() |> isTRUE())){
+  if ((oid |> is_empty()) || (oid |> is.na() |> isTRUE())) {
     if (onlyImg) {
       list
     } else {
@@ -261,7 +260,8 @@ recordReactable <- function(currentData) {
           result = colDef(
             header =
               tippy(
-                statisticsTooltips$abbreviation[statisticsTooltips$statistic == "result"] |> str_to_upper(), 
+                statisticsTooltips$abbreviation[statisticsTooltips$statistic == "result"] |> 
+                  str_to_upper(), 
                 statisticsTooltips$explanation[statisticsTooltips$statistic == "result"], 
                 placement = "top", 
                 theme = "ssl"
@@ -325,7 +325,7 @@ playerCareerReactable <- function(data) {
           maxWidth = 250,
           footer = 
             function(values) {
-              if(typeof(values) != "character") sum(values) |> round(2)
+              if (typeof(values) != "character") sum(values) |> round(2)
             },
           footerStyle = 
             list(
@@ -357,7 +357,12 @@ playerCareerReactable <- function(data) {
               ..1 <-
                 colDef(
                   header =
-                    tippy(..3 |> str_to_upper(), sprintf("%s<br/>%s", ..1 |> str_to_title(), ..2), placement = "top", theme = "ssl"),
+                    tippy(
+                      ..3 |> str_to_upper(), 
+                      sprintf("%s<br/>%s", ..1 |> str_to_title(), ..2), 
+                      placement = "top", 
+                      theme = "ssl"
+                    ),
                   html = TRUE
                 )
             }
@@ -480,11 +485,15 @@ orgReactable <- function(data) {
       ),
       discord = colDef(
         width = 120, 
-        cell = function(value) tippy(value |> htmltools$htmlEscape(), tooltip = value, theme = "ssl")
+        cell = function(value) {
+          tippy(value |> htmltools$htmlEscape(), tooltip = value, theme = "ssl")
+        }
       ),
       render = colDef(
         width = 150, 
-        cell = function(value) tippy(value |> htmltools$htmlEscape(), tooltip = value, theme = "ssl")
+        cell = function(value) {
+          tippy(value |> htmltools$htmlEscape(), tooltip = value, theme = "ssl")
+        }
       ),
       class = colDef(width = 75),
       tpe = colDef(width = 50),
@@ -497,7 +506,7 @@ orgReactable <- function(data) {
 }
 
 #' @export
-reactableBar <- function(value, total, side = "left", color = constant$sslBlueL){
+reactableBar <- function(value, total, side = "left", color = constant$sslBlueL) {
   pct <- if (total == 0) 0 else (value / total) * 100 
   div(
     style = "
@@ -525,13 +534,13 @@ reactableBar <- function(value, total, side = "left", color = constant$sslBlueL)
         font-size: 12px;
         font-weight: 600;
         padding: 0 4px;
-        {if (side == 'right') 'right: 4px; justify-content: flex-end;' else 'left: 4px; justify-content: flex-start;'}
+        {
+          if (side == 'right') 'right: 4px; justify-content: flex-end;' 
+          else 'left: 4px; justify-content: flex-start;'
+        }
         "
       ),
       value |> round(3)
     )
   )
 }
-
-
-

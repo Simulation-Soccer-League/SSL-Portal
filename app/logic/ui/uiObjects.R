@@ -1,11 +1,6 @@
 box::use(
-  shiny
+  shiny,
 )
-
-box::use(
-  app/logic/constant,
-)
-
 
 #' @export
 infoBox <- function(header, value) {
@@ -34,4 +29,3 @@ infoBox <- function(header, value) {
     )
   )
 }
-
